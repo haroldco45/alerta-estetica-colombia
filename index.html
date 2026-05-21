@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevención de Procedimientos Invasivos Clandestinos</title>
+    <meta name="theme-color" content="#1e293b">
+    <meta name="description" content="Aplicación PWA para la prevención y reporte de procedimientos estéticos invasivos ilegales en Colombia.">
+    
+    <!-- Estilos CSS integrados -->
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ef4444;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            border-left: 4px solid #ef4444;
+            padding-left: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Reloj y Fecha */
+        .time-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .time-badge {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        /* Checklist Legal */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #fafafa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: #f1f5f9;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-top: 4px;
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #ef4444;
+            cursor: pointer;
+        }
+
+        .checklist-text h4 {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .checklist-text p {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Formulario de entrada */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-pwa {
+            background-color: #2563eb;
+            margin-bottom: 15px;
+            display: none; 
+        }
+
+        .btn-pwa:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Tabla de registros */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            padding: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .badge-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            text-decoration: underline;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #94a3b8;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        /* Footer con Derechos de Autor Obligatorios */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            border-top: 1px solid #1e293b;
+            z-index: 10;
+        }
+
+        footer strong {
+            color: #f1f5f9;
+        }
+
+        .alert-info {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .police-banner {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Alerta Estética Colombia</h1>
+        <p>Prevención de Procedimientos Invasivos Clandestinos e Ilegales</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Botón de instalación dinámico PWA -->
+        <button id="btnInstall" class="btn btn-pwa">📥 Instalar Aplicación en este Dispositivo</button>
+
+        <!-- Reloj de Certificación Cronológica Colombiana -->
+        <div class="card">
+            <div class="time-banner">
+                <span>📍 Zona Horaria Certificada: Colombia (UTC-5)</span>
+                <span id="colombiaTime" class="time-badge">Calculando hora oficial...</span>
+            </div>
+        </div>
+
+        <!-- Sección de Filtro e Inspección Legal -->
+        <div class="card">
+            <div class="card-title">⚖️ Checklist Técnico de Cumplimiento Legal</div>
+            <div class="alert-info">
+                <strong>Normativa Colombiana:</strong> Los salones de belleza, centros de bronceado o spas <u>no tienen facultad jurídica</u> para realizar infiltraciones cutáneas, tratamientos metabólicos invasivos o cirugías menores.
+            </div>
+            <p style="font-size: 13px; margin-bottom: 15px; color: #475569;">
+                Utilice estos puntos para verificar si el establecimiento opera bajo la legalidad del Ministerio de Salud:
+            </p>
+            
+            <label class="checklist-item">
+                <input type="checkbox" id="chk1">
+                <div class="checklist-text">
+                    <h4>Inscripción en el REPS</h4>
+                    <p>El centro exhibe el distintivo oficial de habilitación expedido por la Secretaría de Salud departamental.</p>
+                </div>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" id="chk2">
+                <div class="checklist-text">
+                    <h4>Especialista Médico Quirúrgico</h4>
+                    <p>El profesional a cargo demuestra título registrado con validación del Ministerio de Educación en dermatología o cirugía plástica estética.</p>
+                </div>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" id="chk3">
+                <div class="checklist-text">
+                    <h4>Consentimiento Formal Validado</h4>
+                    <p>Se le provee un documento firmado donde se explican detalladamente la trazabilidad de los riesgos asociados y las contraindicaciones.</p>
+                </div>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" id="chk4">
+                <div class="checklist-text">
+                    <h4>Lotes de Sustancias Autenticados por INVIMA</h4>
+                    <p>Los productos cosméticos e inyectables aplicados poseen etiqueta clara con registro sanitario de comercialización de INVIMA vigente.</p>
+                </div>
+            </label>
+        </div>
+
+        <!-- Módulo de Registro / Denuncia de Eventos Ilegales -->
+        <div class="card">
+            <div class="card-title">🚨 Módulo de Enlace a Denuncia Virtual</div>
+            
+            <div class="police-banner">
+                🟢 <strong>DENUNCIA VIRTUAL - POLICÍA NACIONAL DE COLOMBIA:</strong> Al presionar el botón inferior, el sistema guardará la alerta en el dispositivo e inmediatamente lo redireccionará a la plataforma oficial de denuncias del estado colombiano para delitos contra la salud pública.
+            </div>
+
+            <form id="denunciaForm">
+                <div class="form-group">
+                    <label for="establecimiento">Nombre Comercial o del Operador</label>
+                    <input type="text" id="establecimiento" class="form-control" placeholder="Ej. Spa Clandestino o Nombre de la Esteticista" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="departamento">Departamento de Ocurrencia (Colombia)</label>
+                    <select id="departamento" class="form-control" required>
+                        <option value="">Seleccione el departamento correspondiente...</option>
+                        <option value="Amazonas">Amazonas</option>
+                        <option value="Antioquia">Antioquia</option>
+                        <option value="Arauca">Arauca</option>
+                        <option value="Atlántico">Atlántico</option>
+                        <option value="Bogotá D.C.">Bogotá D.C.</option>
+                        <option value="Bolívar">Bolívar</option>
+                        <option value="Boyacá">Boyacá</option>
+                        <option value="Caldas">Caldas</option>
+                        <option value="Caquetá">Caquetá</option>
+                        <option value="Casanare">Casanare</option>
+                        <option value="Cauca">Cauca</option>
+                        <option value="Cesar">Cesar</option>
+                        <option value="Chocó">Chocó</option>
+                        <option value="Córdoba">Córdoba</option>
+                        <option value="Cundinamarca">Cundinamarca</option>
+                        <option value="Guainía">Guainía</option>
+                        <option value="Guaviare">Guaviare</option>
+                        <option value="Huila">Huila</option>
+                        <option value="La Guajira">La Guajira</option>
+                        <option value="Magdalena">Magdalena</option>
+                        <option value="Meta">Meta</option>
+                        <option value="Nariño">Nariño</option>
+                        <option value="Norte de Santander">Norte de Santander</option>
+                        <option value="Putumayo">Putumayo</option>
+                        <option value="Quindío">Quindío</option>
+                        <option value="Risaralda">Risaralda</option>
+                        <option value="San Andrés y Providencia">San Andrés y Providencia</option>
+                        <option value="Santander">Santander</option>
+                        <option value="Sucre">Sucre</option>
+                        <option value="Tolima">Tolima</option>
+                        <option value="Valle del Cauca">Valle del Cauca</option>
+                        <option value="Vaupés">Vaupés</option>
+                        <option value="Vichada">Vichada</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Dirección Física o Dirección Digital (Redes Sociales)</label>
+                    <input type="text" id="direccion" class="form-control" placeholder="Ej. Avenida 80 # 10A-45 o enlace de perfil de Instagram/TikTok" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="procedimiento">Modalidad del Procedimiento Crítico Detectado</label>
+                    <select id="procedimiento" class="form-control" required>
+                        <option value="">Seleccione el tipo...</option>
+                        <option value="Aplicación ilegal de Biopolímeros">Inyección de Biopolímeros / Aceites de Modelación</option>
+                        <option value="Infiltración de Bótox/Ácido en Peluquerías">Infiltración de Bótox o Ácido Hialurónico en Salones de Belleza</option>
+                        <option value="Hidrolipoclasia / Lipo Clandestina">Hidrolipoclasia Aspirativa o Succión en Spas</option>
+                        <option value="Hilos Tensores / Invasivos sin licencia">Colocación de Hilos Tensores por personal no médico</option>
+                        <option value="Tratamientos Quirúrgicos de Garaje">Procedimientos Quirúrgicos de Garaje (Cualquier incisión)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="detalles">Hallazgos y Evidencias Observadas</label>
+                    <textarea id="detalles" class="form-control" rows="3" placeholder="Describa los elementos sospechosos observado para sustentar la alerta..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="background-color: #166534;">Radicar y Abrir Denuncia Virtual Policía Nacional</button>
+            </form>
+        </div>
+
+        <!-- Repositorio persistente local -->
+        <div class="card">
+            <div class="card-title">📋 Registro Histórico de Alertas Radicadas</div>
+            <div class="table-responsive">
+                <table id="tablaDenuncias">
+                    <thead>
+                        <tr>
+                            <th>Registro Cronológico</th>
+                            <th>Ubicación y Sitio</th>
+                            <th>Naturaleza del Riesgo</th>
+                            <th>Operación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaDenuncias">
+                        <!-- Carga dinámica por JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Vibras Positivas. Todos los derechos reservados. <strong>VIBRAS POSITIVAS HM</strong>.</p>
+    </footer>
+
+    <!-- Lógica de Operación e Infraestructura PWA -->
+    <script>
+        // --- RELOJ EN TIEMPO REAL GEOLOCALIZADO PARA COLOMBIA (UTC-5) ---
+        function clockColombia() {
+            const timeNow = new Date();
+            const configTime = {
+                timeZone: 'America/Bogota',
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: true
+            };
+            const formatter = new Intl.DateTimeFormat('es-CO', configTime);
+            document.getElementById('colombiaTime').innerText = formatter.format(timeNow);
+        }
+        setInterval(clockColombia, 1000);
+        clockColombia();
+
+        // --- SISTEMA DE PERSISTENCIA MEDIANTE LOCAL STORAGE ---
+        const formElement = document.getElementById('denunciaForm');
+        const boardElement = document.getElementById('listaDenuncias');
+
+        function renderData() {
+            boardElement.innerHTML = '';
+            const listado = JSON.parse(localStorage.getItem('alertas_esteticas')) || [];
+
+            if (listado.length === 0) {
+                boardElement.innerHTML = `<tr><td colspan="4" class="no-data">No se registran alertas radicadas en este dispositivo.</td></tr>`;
+                return;
+            }
+
+            listado.forEach((item, pos) => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td><strong>${item.stamp}</strong></td>
+                    <td>${sanitize(item.sitio)}<br><small style="color:#64748b">${sanitize(item.dir)}, ${sanitize(item.depto)}</small></td>
+                    <td><span class="badge-danger">${sanitize(item.tipo)}</span><br><span style="font-size:12px; color:#475569">${sanitize(item.obs)}</span></td>
+                    <td><button class="btn-delete" onclick="dropAlert(${pos})">Eliminar</button></td>
+                `;
+                boardElement.appendChild(fila);
+            });
+        }
+
+        formElement.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const parseOptions = { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: true };
+            const stampCol = new Intl.DateTimeFormat('es-CO', parseOptions).format(new Date());
+
+            const nuevoRegistro = {
+                stamp: stampCol,
+                sitio: document.getElementById('establecimiento').value,
+                depto: document.getElementById('departamento').value,
+                dir: document.getElementById('direccion').value,
+                tipo: document.getElementById('procedimiento').value,
+                obs: document.getElementById('detalles').value
+            };
+
+            const dataStore = JSON.parse(localStorage.getItem('alertas_esteticas')) || [];
+            dataStore.unshift(nuevoRegistro); 
+            localStorage.setItem('alertas_esteticas', JSON.stringify(dataStore));
+
+            formElement.reset();
+            renderData();
+
+            alert('Pre-registro local completado con éxito. A continuación, se abrirá la pestaña oficial de DENUNCIA VIRTUAL de la Policía Nacional de Colombia.');
+            
+            // Redirección directa al portal de Denuncia Virtual de la Policía Nacional de Colombia
+            window.open('https://srvartemis.policia.gov.co/asdigital/denuncia-virtual', '_blank');
+        });
+
+        window.dropAlert = function(id) {
+            if (confirm('¿Confirma la eliminación física de este registro del historial de la app?')) {
+                const dataStore = JSON.parse(localStorage.getItem('alertas_esteticas')) || [];
+                dataStore.splice(id, 1);
+                localStorage.setItem('alertas_esteticas', JSON.stringify(dataStore));
+                renderData();
+            }
+        };
+
+        function sanitize(text) {
+            return text.replace(/[&<>'"]/g, 
+                char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char] || char)
+            );
+        }
+
+        // --- ARQUITECTURA DE APLICACIÓN WEB PROGRESIVA (PWA) ---
+        const manifestStructure = {
+            "short_name": "AlertaEstetica",
+            "name": "Alerta Estética Colombia",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 24 24' fill='%23166534'><path d='M12 2L2 22h20L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z'/></svg>",
+                    "type": "image/svg+xml",
+                    "sizes": "192x192"
+                },
+                {
+                    "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 24 24' fill='%23166534'><path d='M12 2L2 22h20L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z'/></svg>",
+                    "type": "image/svg+xml",
+                    "sizes": "512x512"
+                }
+            ],
+            "start_url": ".",
+            "background_color": "#f8fafc",
+            "theme_color": "#1e293b",
+            "display": "standalone",
+            "orientation": "portrait"
+        };
+        
+        const manifestBlob = new Blob([JSON.stringify(manifestStructure)], {type: 'application/json'});
+        const manifestBlobURL = URL.createObjectURL(manifestBlob);
+        const linkElem = document.createElement('link');
+        linkElem.rel = 'manifest';
+        linkElem.href = manifestBlobURL;
+        document.head.appendChild(linkElem);
+
+        const serviceWorkerScript = `
+            const REPO_CACHE = 'alerta-estetica-v2';
+            const ASSETS_LIST = ['/', 'index.html'];
+
+            self.addEventListener('install', (evt) => {
+                evt.waitUntil(
+                    caches.open(REPO_CACHE).then((cache) => {
+                        return cache.addAll(ASSETS_LIST).catch(() => {});
+                    })
+                );
+            });
+
+            self.addEventListener('fetch', (evt) => {
+                evt.respondWith(
+                    caches.match(evt.request).then((cachedResponse) => {
+                        return cachedResponse || fetch(evt.request);
+                    })
+                );
+            });
+        `;
+        
+        const swBlob = new Blob([serviceWorkerScript], {type: 'application/javascript'});
+        const swBlobURL = URL.createObjectURL(swBlob);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(swBlobURL, { scope: './' })
+                    .then(() => console.log('Infraestructura Offline Operativa'))
+                    .catch(err => console.error('Fallo de inicialización offline:', err));
+            });
+        }
+
+        let promptInterseptado;
+        const uiBtnInstall = document.getElementById('btnInstall');
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            promptInterseptado = event;
+            uiBtnInstall.style.display = 'block'; 
+        });
+
+        uiBtnInstall.addEventListener('click', async () => {
+            if (promptInterseptado) {
+                promptInterseptado.prompt();
+                const { outcome } = await promptInterseptado.userChoice;
+                promptInterseptado = null;
+                uiBtnInstall.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            uiBtnInstall.style.display = 'none';
+        });
+
+        renderData();
+    </script>
+</body>
+</html>
